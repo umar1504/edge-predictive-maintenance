@@ -1,0 +1,5 @@
+model,alert,threshold,precision,recall,f1,TP,FP,FN,ROC-AUC,PR-AUC
+Tree (depth 6),Fault,0.385,1.0,0.765,0.867,39,0,12,0.936,0.875
+Tree (depth 6),Warning,0.058,0.383,0.902,0.538,46,74,5,0.936,0.875
+"RandomForest (20, d6)",Fault,0.299,0.898,0.863,0.88,44,5,7,0.979,0.916
+"RandomForest (20, d6)",Warning,0.042,0.511,0.922,0.657,47,45,4,0.979,0.916

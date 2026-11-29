@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+firmware/.pio/
+.vscode/
+*.pyc
+.DS_Store

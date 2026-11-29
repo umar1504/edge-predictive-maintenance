@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "author": "Umar",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -120, "left": 260, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_tdiff", "top": 0, "left": 260, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_speed", "top": 90, "left": 260, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_torque", "top": 180, "left": 260, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_wear", "top": 270, "left": 260, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 120, "left": -140, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_model", "top": 210, "left": -140, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_g", "top": 330, "left": -60, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_y", "top": 330, "left": 0, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_r", "top": 330, "left": 60, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r_g", "top": 260, "left": -60, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_y", "top": 280, "left": -60, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_r", "top": 300, "left": -60, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 330, "left": 120, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:D4", "green", [] ],
+
+    [ "pot_tdiff:VCC", "esp:3V3", "red", [] ],
+    [ "pot_tdiff:GND", "esp:GND.1", "black", [] ],
+    [ "pot_tdiff:SIG", "esp:D32", "orange", [] ],
+
+    [ "pot_wear:VCC", "esp:3V3", "red", [] ],
+    [ "pot_wear:GND", "esp:GND.1", "black", [] ],
+    [ "pot_wear:SIG", "esp:D33", "orange", [] ],
+
+    [ "pot_speed:VCC", "esp:3V3", "red", [] ],
+    [ "pot_speed:GND", "esp:GND.1", "black", [] ],
+    [ "pot_speed:SIG", "esp:D34", "orange", [] ],
+
+    [ "pot_torque:VCC", "esp:3V3", "red", [] ],
+    [ "pot_torque:GND", "esp:GND.1", "black", [] ],
+    [ "pot_torque:SIG", "esp:D35", "orange", [] ],
+
+    [ "btn:1.l", "esp:D13", "blue", [] ],
+    [ "btn:2.l", "esp:GND.1", "black", [] ],
+
+    [ "btn_model:1.l", "esp:D18", "purple", [] ],
+    [ "btn_model:2.l", "esp:GND.1", "black", [] ],
+
+    [ "esp:D25", "r_g:1", "green", [] ],
+    [ "r_g:2", "led_g:A", "green", [] ],
+    [ "led_g:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D26", "r_y:1", "gold", [] ],
+    [ "r_y:2", "led_y:A", "gold", [] ],
+    [ "led_y:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D27", "r_r:1", "red", [] ],
+    [ "r_r:2", "led_r:A", "red", [] ],
+    [ "led_r:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D14", "bz:2", "gray", [] ],
+    [ "bz:1", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

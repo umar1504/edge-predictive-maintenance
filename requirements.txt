@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+imbalanced-learn
+joblib
+jupyter
+ucimlrepo
+fastapi
+uvicorn
+streamlit
+requests

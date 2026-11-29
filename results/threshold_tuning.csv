@@ -1,0 +1,7 @@
+model,rule,threshold,precision,recall,f1,TP,FP,FN
+Tree (depth 6),max F1,1.0,1.0,0.804,0.891,41,0,10
+Tree (depth 6),max F2 (recall-weighted),0.385,0.913,0.824,0.866,42,4,9
+Tree (depth 6),recall >= 0.90,0.058,0.39,0.941,0.552,48,75,3
+"RandomForest (20, d6)",max F1,0.446,0.956,0.843,0.896,43,2,8
+"RandomForest (20, d6)",max F2 (recall-weighted),0.299,0.83,0.863,0.846,44,9,7
+"RandomForest (20, d6)",recall >= 0.90,0.042,0.384,0.941,0.545,48,77,3
